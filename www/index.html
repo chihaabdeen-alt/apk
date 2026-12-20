@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atlantes · أطلنطس</title>
+<meta name="claude:search" content="Lightweight mobile bilingual Arabic and English workout planner. Skinless muscle figure shows each exercise from the right side, front or back view with a pose slider and optional light animation. Add or delete exercises per day and get workout reminders.">
+
+<style>
+:root{--bg:#fff6f4;--card:#fff;--ink:#2a0c0a;--sub:#7b3a34;--hot:#ff3b2a;--edge:#efc9c3;--chip:#fbe3df;--mus:#c23a2e;--skin:#f0cfc7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#160807;--card:#241110;--ink:#fff0ee;--sub:#e0a9a2;--edge:#4a2420;--chip:#3b1a17;--skin:#d9b1a8}}
+:root[data-theme="dark"]{--bg:#160807;--card:#241110;--ink:#fff0ee;--sub:#e0a9a2;--edge:#4a2420;--chip:#3b1a17;--skin:#d9b1a8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Segoe UI",Tahoma,sans-serif}
+.wrap{max-width:520px;margin:auto;padding:10px}
+.glass{background:var(--card);border:1px solid var(--edge);border-radius:16px}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;margin-bottom:8px}
+h1{margin:0;font-size:19px}h1 small{display:block;font-size:12px;font-weight:400;color:var(--sub)}
+button,select,input{font:inherit;color:inherit}
+.btn{border:1px solid var(--edge);background:var(--card);border-radius:12px;padding:0 14px;min-height:40px;font-weight:700;cursor:pointer}
+.btn.on,.tab.on{background:var(--mus);color:#fff;border-color:var(--mus)}
+header div{display:flex;gap:6px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px;margin-bottom:8px;scrollbar-width:none}
+.tab{flex:0 0 auto;min-height:44px;border:1px solid var(--edge);background:transparent;border-radius:12px;padding:4px 12px;font-weight:700;text-align:center;font-size:14px}
+.tab small{display:block;font-weight:400;font-size:10px;opacity:.85}
+.grid{display:flex;flex-direction:column;gap:8px}
+.stage{padding:10px;display:flex;flex-direction:column;align-items:center}
+.stage h2{margin:0;font-size:17px}.view{font-size:12px;color:var(--sub)}
+#sv{width:100%;height:230px;display:block;overflow:hidden}
+#sl{width:100%;accent-color:var(--mus);margin:4px 0}
+.rep{font-weight:700;min-height:22px}
+.stage .btn{width:100%}
+.m{fill:var(--mus);stroke:rgba(255,255,255,.5);stroke-width:1;stroke-linejoin:round}
+.b{fill:var(--skin);stroke:rgba(120,30,25,.3);stroke-width:.8}
+.pl{fill:#4b4b4b;stroke:#222;stroke-width:1.5}.fu{fill:#c9a99f;stroke:rgba(90,30,25,.5)}
+.gl{stroke:rgba(120,30,25,.45);stroke-width:2}
+.list,.rem{padding:12px;display:flex;flex-direction:column;gap:8px}
+.rem{margin-top:8px}
+.list h2,.rem h2{margin:0;font-size:16px}
+.exw{display:flex;gap:6px}
+.ex{display:flex;align-items:center;gap:10px;text-align:start;padding:10px 12px;border-radius:14px;border:1px solid var(--edge);background:var(--card);cursor:pointer;flex:1;min-height:56px}
+.ex.on{background:var(--mus);color:#fff;border-color:var(--mus)}
+.x{border:1px solid var(--edge);background:var(--card);border-radius:14px;width:46px;cursor:pointer;font-size:16px}
+.ex .n{font-weight:700;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--chip);color:var(--ink);flex:none;font-size:13px}
+.ex .t{flex:1}.ex .t b{display:block;font-size:15px}.ex .t span{font-size:12px;opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.chip{font-size:11px;background:var(--chip);color:var(--ink);border-radius:99px;padding:1px 8px;font-style:normal}
+.add{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;border-radius:14px;background:var(--chip)}
+.add input,.add select,.rem input,.rem select{background:var(--card);border:1px solid var(--edge);border-radius:10px;padding:0 10px;min-height:42px;width:100%;font-size:16px}
+.add .btn{grid-column:1/-1;background:var(--mus);color:#fff}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--edge);flex-wrap:wrap;font-size:14px}
+.row input{width:auto}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ctl select{width:auto}
+.hint{margin:4px 0;font-size:13px;color:var(--sub)}
+.toast{position:fixed;inset-inline:0;top:calc(env(safe-area-inset-top,0px) + 10px);margin:auto;width:min(92%,380px);z-index:9;padding:12px 16px;background:var(--card);border:1px solid var(--mus);border-radius:14px}
+.toast b{display:block}
+.fil{padding:14px;margin-top:10px}.fil h2{margin:0 0 4px;font-size:16px}.ctl label.btn{display:inline-flex;align-items:center}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+<header class="glass"><h1 id="ttl"></h1><div style="display:flex;gap:8px"><button class="btn" id="th">🌓</button><button class="btn" id="lg"></button></div></header>
+<nav class="glass tabs" id="tabs"></nav>
+<div class="grid">
+<section class="glass stage" id="stage"><h2 id="en"></h2><div class="view" id="vw"></div><svg id="sv" viewBox="0 -50 380 410"></svg><input type="range" id="sl" min="0" max="100" value="0" aria-label="pose"><div class="rep" id="rep"></div><button class="btn" id="pz"></button></section>
+<section class="glass list" id="list"></section>
+</div>
+<section class="glass rem" id="rem"></section><section class="glass fil" id="fil"></section><input type="file" id="fi" hidden>
+</div>
+<script>
+const T={ar:{t:"أطلنطس",s:"جسمك بلا جلد، العضلات فقط",today:"اليوم",sets:"مجموعات",reps:"تكرار",sec:"ثانية",daily:"يومياً",rep:"التكرار",ex:"تمارين اليوم",nt:"التنبيهات",en:"تفعيل التنبيهات",dis:"إيقاف التنبيهات",lead:"قبل الموعد بـ",min:"دقيقة",test:"تجربة تنبيه",pd:"الإشعارات محجوبة. فعّلها من إعدادات الهاتف ← التطبيقات ← أطلنطس ← الإشعارات.",nb:"التنبيهات تصلك حتى والتطبيق مغلق.",time:"حان وقت تمرينك!",chin:"تمرين الرقبة اليومي",lang:"English",fl:"حفظ واسترجاع",fn:"بياناتك تُحفظ تلقائياً داخل التطبيق بعد كل تعديل. للاحتفاظ بنسخة خارجية اضغط «حفظ في ملف» فتظهر قائمة المشاركة لتختار «الملفات» أو Drive أو واتساب، ويمكنك استرجاعها منها في أي وقت.",sv:"💾 حفظ في ملف",bk:"🗂 نسخة احتياطية",rs:"📂 استرجاع من ملف",dirty:"● تعديلات محفوظة داخل التطبيق، ولم تُحفظ في ملف بعد",clean:"✓ آخر نسخة في ملف محدّثة",ok:"تم الاسترجاع",bad:"الملف غير صالح لهذا التطبيق",conf:"ستُستبدل بياناتك الحالية بمحتوى الملف. متابعة؟",yes:"نعم، استبدل",no:"إلغاء",fail:"تعذر الحفظ",saved:"تم الحفظ",noDl:"الحفظ في ملف غير متاح هنا.",add:"＋ إضافة تمرين لهذا اليوم",nm:"اسم التمرين (اختياري)",mv:"الحركة",st:"مجموعات",rp:"تكرار (مثل 8-12)",pause:"⏸ إيقاف",play:"▶ تشغيل",empty:"لا تمارين في هذا اليوم. أضف تمريناً.",views:{s:"منظر جانبي",f:"منظر أمامي",b:"منظر خلفي"},focus:{6:"كتف وصدر وذراع",1:"ظهر وبطن",4:"أرجل وكتف"},d:["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"]},
+en:{t:"Atlantes",s:"Your body without skin, muscles only",today:"Today",sets:"sets",reps:"reps",sec:"sec",daily:"Daily",rep:"Rep",ex:"Today’s exercises",nt:"Reminders",en:"Enable reminders",dis:"Turn reminders off",lead:"Remind me",min:"min before",test:"Test reminder",pd:"Notifications are blocked. Enable them in phone Settings → Apps → Atlantes → Notifications.",nb:"Reminders reach you even when the app is closed.",time:"Time to train!",chin:"Daily chin tuck",lang:"العربية",fl:"Save and restore",fn:"Your data is saved automatically inside the app after every change. To keep an external copy tap “Save to file”, then pick Files, Drive or WhatsApp from the share sheet. You can restore from it any time.",sv:"💾 Save to file",bk:"🗂 Backup copy",rs:"📂 Restore from file",dirty:"● Saved in the app, not yet saved to a file",clean:"✓ Your file copy is up to date",ok:"Restored",bad:"This file is not valid for this app",conf:"Your current data will be replaced by the file contents. Continue?",yes:"Yes, replace",no:"Cancel",fail:"Could not save",saved:"Saved",noDl:"Saving to a file is not available here.",add:"＋ Add exercise to this day",nm:"Exercise name (optional)",mv:"Movement",st:"Sets",rp:"Reps (e.g. 8-12)",pause:"⏸ Pause",play:"▶ Play",empty:"No exercises on this day. Add one.",views:{s:"Side view",f:"Front view",b:"Back view"},focus:{6:"Shoulders, chest and arms",1:"Back and abs",4:"Legs and shoulders"},d:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]}};
+const MN={ar:{delt:"كتف",chest:"صدر",bi:"بايسبس",tri:"ترايسبس",lat:"ظهر عريض",trap:"ترابيس",back:"أسفل الظهر",rear:"كتف خلفي",abs:"بطن",quad:"فخذ أمامي",glute:"أرداف",ham:"فخذ خلفي",neck:"رقبة",fore:"ساعد",calf:"سمانة"},en:{delt:"Shoulders",chest:"Chest",bi:"Biceps",tri:"Triceps",lat:"Lats",trap:"Traps",back:"Lower back",rear:"Rear delts",abs:"Abs",quad:"Quads",glute:"Glutes",ham:"Hamstrings",neck:"Neck",fore:"Forearms",calf:"Calves"}};
+/* tpl: [ar,en,view,poseA,poseB,muscles,equipment,ankleX,sets,reps]
+ side pose=[shin,thigh,torso,head,upperArm,forearm,headShift] (degrees from straight up, clockwise toward facing direction)
+ front/back pose=[upperArmAbduction,forearmAbduction,torsoScale] */
+const TP={
+sp:["ضغط الكتف","Shoulder press","s",[0,0,0,0,165,-5,0],[0,0,0,0,4,2,0],"delt tri trap","d",130,3,"8-12","","0 -135 380 495",[0,0,0,0,60,-50,0]],
+lr:["رفرفة جانبية","Lateral raise","f",[3,3,1],[88,84,1],"delt trap","d",0,3,"12-15","","0 -35 380 400"],
+cp:["ضغط الصدر","Bench press","s",[-15,-95,-90,0,2,0,0],[-15,-95,-90,0,100,-22,0],"chest delt tri","p",315,3,"8-12","bench","0 85 380 285"],
+bt:["بايسبس","Biceps curl","s",[0,0,0,0,178,176,0],[0,0,0,0,176,22,0],"bi fore","d",130,3,"10-12","","0 -50 380 410"],
+tri:["ترايسبس","Triceps pushdown","s",[0,0,3,0,172,78,0],[0,0,3,0,172,176,0],"tri fore","c",130,3,"10-12","","0 -90 380 450"],
+pd:["سحب عالي","Lat pulldown","s",[8,-92,-8,0,12,8,0],[8,-92,-14,0,158,20,0],"lat bi rear","c",130,3,"8-12","seat","0 -90 380 460",[8,-92,-10,0,90,-25,0]],
+rw:["تجديف","Row","s",[12,-28,52,-38,178,178,0],[12,-28,52,-38,245,180,0],"lat back rear bi","d",130,3,"8-12","","0 -50 380 410"],
+rf:["رفرفة خلفية","Rear fly","b",[6,8,.42],[82,80,.42],"rear trap lat","d",0,3,"12-15","","0 -35 380 400"],
+pl:["بلانك","Plank","s",[77,77,77,6,180,90,0],[76,76,76,6,180,90,0],"abs back","",8,3,"30s","","0 215 380 150"],
+sq:["سكوات","Squat","s",[0,0,0,0,90,90,0],[30,-90,38,-12,90,90,0],"quad glute","",130,3,"8-12","","0 -50 380 410"],
+rd:["رفعة رومانية","Romanian deadlift","s",[0,0,0,0,180,180,0],[8,-38,58,-48,188,186,0],"ham glute back","d",100,3,"8-10","","0 -50 380 410"],
+ct:["سحب الذقن للخلف","Chin tuck","s",[0,0,0,26,180,180,0],[0,0,0,0,180,180,-5],"neck","",130,2,"10","","50 -50 170 160"]};
+const DEF={6:["sp","lr","cp","bt"],1:["pd","rw","rf","pl"],4:["sq","rd","lr"]};
+const ORDER=[6,0,1,2,3,4,5];
+const mk=k=>({tpl:k,n:null,sets:TP[k][8],reps:TP[k][9]});
+let S={lang:"ar",on:false,lead:10,t:{6:"16:40",1:"18:00",4:"18:00",c:"18:15"},f:{},plan:{}};
+
+for(let d=0;d<7;d++)if(!S.plan[d])S.plan[d]=[...(DEF[d]||[]),"ct"].map(mk);
+let dirty=false,pend=null;const save=()=>{dirty=true;persist();mark();sched()};
+let day=new Date().getDay(),cur=0,t0=0,playing=false,k=0,lf=0,lastRep=-1,raf=0;
+const $=id=>document.getElementById(id),tr=()=>T[S.lang],ar=()=>S.lang=="ar";
+const nm=e=>e.n||TP[e.tpl][ar()?0:1];
+/* geometry */
+const D=Math.PI/180,dir=d=>[Math.sin(d*D),-Math.cos(d*D)],add=(p,v,l)=>[p[0]+v[0]*l,p[1]+v[1]*l],lp=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
+function seg(a,b,w,v,m,c,s){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,n=[-dy/L,dx/L],mid=lp(a,b,.5),o=(p,q,k)=>[p[0]+n[0]*q*k,p[1]+n[1]*q*k],hi=s||1,lo=s?-.4*s:-1;
+return`<path class="${c}" d="M${o(a,w,hi)}Q${o(mid,m*1.7,hi)} ${o(b,v,hi)}L${o(b,v,lo)}Q${o(mid,m*1.7,lo)} ${o(a,w,lo)}Z"/>`}
+const ci=(p,r,c)=>`<circle class="${c}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}"/>`;
+const pg=(pts,c)=>`<polygon class="${c}" points="${pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}"/>`;
+function eqp(w,eq,top){return eq=="d"?ci(w,10,"pl")+ci(w,4,"gl"):eq=="p"?ci(w,17,"pl")+ci(w,6,"gl"):eq=="c"?`<line class="gl" x1="${w[0]}" y1="${w[1]}" x2="${top[0]}" y2="${top[1]}"/>`+ci(w,6,"pl"):""}
+function pose(tp,k){const A=tp[3],B=tp[4],M=tp[12],L=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);return M?(k<.5?L(A,M,k*2):L(M,B,k*2-1)):L(A,B,k)}
+function side(p,tp){const[sd,td,trs,hd,ud,fd,hx]=p,ax=tp[7],eq=tp[6],fu=tp[10],an=[ax,336],kn=add(an,dir(sd),92),hp=add(kn,dir(td),98),sh=add(hp,dir(trs),112),nk=add(sh,dir(trs+hd),22),hh=add(nk,dir(trs+hd),26);hh[0]+=hx;
+const el=add(sh,dir(ud),72),wr=add(el,dir(fd),66),Tt=k=>lp(hp,sh,k),top=[fu=="seat"?ax-70:ax+8,-70];
+const leg=seg(kn,hp,9,13,14,"m ham",-1)+seg(an,kn,8,12,15,"m calf",-1)+seg(kn,hp,11,15,17,"m quad",1)+`<path class="b" d="M${ax-12},336L${ax+40},346L${ax+40},352L${ax-12},352Z"/>`;
+const arm=seg(sh,el,10,8,12,"m bi",-1)+seg(sh,el,11,8,11,"m tri",1)+seg(el,wr,8,5,9,"m fore",0)+ci(wr,7,"b")+eqp(wr,eq,top);
+const nT=dir(trs+90),gl=[hp[0]-nT[0]*9,hp[1]-nT[1]*9],hv=dir(trs+hd),fv=dir(trs+hd+90),q=(f,v)=>[hh[0]+fv[0]*f+hv[0]*v,hh[1]+fv[1]*f+hv[1]*v];
+let f=`<line class="gl" x1="0" y1="352" x2="380" y2="352"/>`;
+if(fu=="bench")f+=`<rect class="fu" x="${ax-305}" y="278" width="215" height="14" rx="5"/><rect class="fu" x="${ax-295}" y="292" width="8" height="60"/><rect class="fu" x="${ax-110}" y="292" width="8" height="60"/>`;
+if(fu=="seat")f+=`<rect class="fu" x="${hp[0]-40}" y="${hp[1]+27}" width="90" height="10" rx="4"/><rect class="fu" x="${hp[0]}" y="${hp[1]+37}" width="8" height="${352-hp[1]-37}"/>`;
+if(eq=="c")f+=ci(top,9,"fu");
+return f+`<g opacity=".5" transform="translate(-11,0)">${leg+arm}</g>`+seg(hp,sh,16,18,19,"b",0)+seg(hp,Tt(.5),12,12,14,"m back",-1)+seg(Tt(.3),Tt(.95),14,16,19,"m lat",-1)+seg(hp,Tt(.55),12,13,15,"m abs",1)+seg(Tt(.5),Tt(.98),13,16,20,"m chest",1)+seg(Tt(.75),nk,12,6,10,"m trap",-1)+leg+ci(gl,18,"m glute")+seg(sh,hh,8,6,8,"m neck",0)+ci(hh,21,"b")+pg([q(19,2),q(27,-4),q(19,-8)],"b")+arm+ci(sh,15,"m delt rear")}
+function front(p,back,tp){const[ua,fa,ts]=p,cx=190,hy=160,sy=hy-120*ts,hw=38,eq=tp[6];let o="";
+const hd=[cx,sy-14-24*ts];
+o+=`<line class="gl" x1="0" y1="352" x2="380" y2="352"/>`;
+[-1,1].forEach(s=>{const h=[cx+s*15,hy],k=[cx+s*20,hy+95],a=[cx+s*22,338];o+=seg(h,k,16,11,17,back?"m ham":"m quad",0)+seg(k,a,11,7,12,"m calf",0)+`<ellipse class="b" cx="${a[0]+s*4}" cy="346" rx="14" ry="6"/>`});
+o+=pg([[cx-24,hy],[cx+24,hy],[cx+hw,sy],[cx-hw,sy]],"b");
+if(back){o+=pg([[cx,sy-16],[cx+hw,sy+4],[cx,sy+(hy-sy)*.5],[cx-hw,sy+4]],"m trap");[-1,1].forEach(s=>{o+=pg([[cx+s*hw,sy+8],[cx+s*7,sy+(hy-sy)*.5],[cx+s*7,hy-4],[cx+s*26,hy-8]],"m lat")+`<ellipse class="m glute" cx="${cx+s*14}" cy="${hy+8}" rx="16" ry="17"/>`});o+=pg([[cx-6,sy+(hy-sy)*.55],[cx+6,sy+(hy-sy)*.55],[cx+7,hy],[cx-7,hy]],"m back")}
+else[-1,1].forEach(s=>{o+=`<ellipse class="m chest" cx="${cx+s*19}" cy="${sy+(hy-sy)*.22}" rx="19" ry="${Math.max(6,16*ts)}"/>`+pg([[cx+s*3,sy+(hy-sy)*.45],[cx+s*17,sy+(hy-sy)*.45],[cx+s*16,hy-4],[cx+s*3,hy-4]],"m abs")+pg([[cx+s*10,sy-12],[cx+s*hw,sy+2],[cx+s*(hw-4),sy+14],[cx+s*8,sy+6]],"m trap")});
+o+=seg([cx,sy],hd,9,7,9,"m neck",0)+ci(hd,21,"b");
+[-1,1].forEach(s=>{const sh=[cx+s*hw,sy+6],el=[sh[0]+s*Math.sin(ua*D)*70,sh[1]+Math.cos(ua*D)*70],wr=[el[0]+s*Math.sin(fa*D)*66,el[1]+Math.cos(fa*D)*66];o+=seg(sh,el,11,8,11,back?"m tri":"m bi",0)+seg(el,wr,8,5,9,"m fore",0)+ci(wr,7,"b")+eqp(wr,eq,0)+ci(sh,15,"m delt rear")});return o}
+function draw(k){const e=S.plan[day][cur],tp=TP[e.tpl],p=pose(tp,k);return tp[2]=="s"?side(p,tp):front(p,tp[2]=="b",tp)}
+function loop(ts){if(!playing)return;requestAnimationFrame(loop);if(ts-lf<40)return;lf=ts;const el=ts-t0,r=Math.floor(el/3600);if(r!=lastRep){lastRep=r;$("rep").textContent=tr().rep+" "+(r+1)}k=(1-Math.cos(el/3600*2*Math.PI))/2;$("sl").value=k*100;$("sv").innerHTML=draw(k)}
+function sel(i){cur=i;playing=false;k=0;lastRep=-1;const e=S.plan[day][i];$("stage").className="glass stage";$("en").textContent=e?nm(e):"";$("vw").textContent=e?tr().views[TP[e.tpl][2]]:"";$("sl").value=0;$("pz").textContent=tr().play;$("rep").textContent="";document.querySelectorAll(".ex").forEach(b=>b.classList.toggle("on",+b.dataset.i==i));if(e){$("sv").setAttribute("viewBox",TP[e.tpl][11]);$("sv").innerHTML=draw(0)}else $("sv").innerHTML=""}
+const hl=document.createElement("style");hl.textContent=Object.keys(MN.en).map(k=>`.hl-${k} .${k}`).join()+"{fill:var(--hot);stroke:#fff}";document.head.appendChild(hl);
+const fmt=e=>esc(e.sets+" × "+(/s$/.test(e.reps)?e.reps.slice(0,-1)+" "+tr().sec:e.reps+" "+tr().reps));
+function render(){const t=tr();document.documentElement.lang=S.lang;document.documentElement.dir=ar()?"rtl":"ltr";document.title="Atlantes · "+t.t;
+$("ttl").innerHTML=`${t.t}<small>${t.s}</small>`;$("lg").textContent=t.lang;$("pz").textContent=playing?t.pause:t.play;
+$("tabs").innerHTML=ORDER.map(d=>`<button class="tab ${d==day?"on":""}" data-d="${d}">${t.d[d]}<small>${d==new Date().getDay()?t.today:(t.focus[d]||"·")}</small></button>`).join("");
+const mn=MN[S.lang],pl=S.plan[day];if(cur>=pl.length)cur=0;
+$("list").innerHTML=`<h2>${t.ex}${t.focus[day]?" · "+t.focus[day]:""}</h2>`+(pl.length?"":`<p class="hint">${t.empty}</p>`)+pl.map((e,i)=>`<div class="exw"><button class="ex" data-i="${i}"><span class="n">${i+1}</span><span class="t"><b>${esc(nm(e))}</b><span>${fmt(e)}</span><span class="chips">${TP[e.tpl][5].split(" ").map(k=>`<i class="chip">${mn[k]}</i>`).join("")}</span></span></button><button class="x" data-del="${i}" aria-label="delete">✕</button></div>`).join("")+
+`<div class="add"><b style="grid-column:1/-1">${t.add}</b><input id="an" placeholder="${t.nm}"><select id="at">${Object.keys(TP).map(k=>`<option value="${k}">${TP[k][ar()?0:1]}</option>`).join("")}</select><input id="as" type="number" min="1" value="3" aria-label="${t.st}" placeholder="${t.st}"><input id="ar" value="8-12" placeholder="${t.rp}"><button class="btn on" id="ab">＋</button></div>`;
+const rows=[6,1,4].map(d=>`<div class="row"><span>${t.d[d]} · ${t.focus[d]}</span><input type="time" data-k="${d}" value="${S.t[d]}"></div>`).join("")+`<div class="row"><span>${t.chin}</span><input type="time" data-k="c" value="${S.t.c}"></div>`;
+$("rem").innerHTML=`<h2>🔔 ${t.nt}</h2><div class="ctl"><button class="btn ${S.on?"on":""}" id="nb">${S.on?t.dis:t.en}</button><label>${t.lead} <select id="ld">${[0,10,30].map(m=>`<option ${m==S.lead?"selected":""} value="${m}">${m} ${t.min}</option>`).join("")}</select></label><button class="btn" id="ts">${t.test}</button></div><p class="hint">${t.nb}</p>${rows}`;
+fileUI();sel(cur)}
+function toast(a,b){const d=document.createElement("div");d.className="glass toast";d.innerHTML=`<b>🔔 ${a}</b>${b}`;document.body.appendChild(d);setTimeout(()=>d.remove(),6000)}
+function fire(d,c){const t=tr(),body=c?t.chin:S.plan[d].map(e=>esc(nm(e))).join("، ");toast(t.time,body);try{if(window.Notification&&Notification.permission=="granted")new Notification(t.time,{body})}catch(e){}}
+function check(){if(!S.on)return;const n=new Date(),d=n.getDay(),nm_=n.getHours()*60+n.getMinutes();[...(S.t[d]?[[d,S.t[d],0]]:[]),["c",S.t.c,1]].forEach(([id,tm,c])=>{const[h,m]=tm.split(":"),x=+h*60+ +m,k=n.toDateString()+id;if(nm_>=x-S.lead&&nm_<x+30&&!S.f[k]){S.f[k]=1;fire(d,c)}})}
+document.addEventListener("click",async e=>{const x=e.target.closest("button");if(!x)return;
+if(x.classList.contains("tab")){day=+x.dataset.d;cur=0;render()}
+else if(x.classList.contains("ex"))sel(+x.dataset.i);
+else if(x.dataset.del!==undefined){S.plan[day].splice(+x.dataset.del,1);cur=0;save();render()}
+else if(x.id=="ab"){const k=$("at").value,nme=$("an").value.trim();S.plan[day].push({tpl:k,n:nme||null,sets:Math.max(1,+$("as").value||3),reps:$("ar").value.trim()||TP[k][9]});cur=S.plan[day].length-1;save();render()}
+else if(x.id=="pz"){playing=!playing;$("pz").textContent=playing?tr().pause:tr().play;if(playing){t0=performance.now();lastRep=-1;requestAnimationFrame(loop)}}
+else if(x.id=="lg"){S.lang=ar()?"en":"ar";save();render()}
+else if(x.id=="th"){const r=document.documentElement,d=r.dataset.theme=="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);r.dataset.theme=d?"light":"dark"}
+else if(x.id=="nb"){S.on=!S.on;if(S.on){if(NATIVE){if(await nAsk()!="granted")toast(tr().pd,"")}else{try{await Notification.requestPermission()}catch(e){}}}save();render()}
+else if(x.id=="ts"){const dd=new Date().getDay();fire(dd,false);if(NATIVE)nTest(tr().time,S.plan[dd].map(e=>nm(e)).join("، ")||tr().chin)}else if(x.id=="sf")dl("atlantes-data.json",true);else if(x.id=="bk")dl(bkName(),false);else if(x.id=="py"){apply(pend);pend=null}else if(x.id=="pn"){pend=null;fileUI()}});
+document.addEventListener("change",e=>{if(e.target.id=="ld"){S.lead=+e.target.value;save()}else if(e.target.dataset.k){S.t[e.target.dataset.k]=e.target.value;save()}});
+document.addEventListener("input",e=>{if(e.target.id=="sl"){playing=false;$("pz").textContent=tr().play;k=e.target.value/100;$("sv").innerHTML=draw(k)}});const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const p2=n=>String(n).padStart(2,"0"),bkName=()=>{const n=new Date();return`atlantes-backup-${n.getFullYear()}-${p2(n.getMonth()+1)}-${p2(n.getDate())}-${p2(n.getHours())}-${p2(n.getMinutes())}.json`};
+const snap=()=>JSON.stringify({app:"atlantes-workout",v:2,time:new Date().toISOString(),state:{lang:S.lang,on:S.on,lead:S.lead,t:S.t,plan:S.plan}},null,1);
+function mark(){const e=$("fs");if(e)e.textContent=dirty?tr().dirty:tr().clean}
+function fileUI(){const t=tr();$("fil").innerHTML=`<h2>💾 ${t.fl}</h2><p class="hint">${t.fn}</p>`+(pend?`<p class="hint">${t.conf}</p><div class="ctl"><button class="btn on" id="py">${t.yes}</button><button class="btn" id="pn">${t.no}</button></div>`:`<div class="ctl"><button class="btn on" id="sf">${t.sv}</button><button class="btn" id="bk">${t.bk}</button><label class="btn" for="fi">${t.rs}</label></div>`)+`<p class="hint" id="fs">${dirty?t.dirty:t.clean}</p>`}
+async function dl(name,clr){const t=tr();try{if(!FS||!SH){toast(t.fail,t.noDl);return}
+const w=await FS.writeFile({path:name,data:snap(),directory:"CACHE",encoding:"utf8"});
+await SH.share({title:name,dialogTitle:t.fl,files:[w.uri]});
+if(clr){dirty=false;persist();mark()}toast(t.saved,esc(name))}catch(e){const m=(e&&e.message)||"";if(!/cancel/i.test(m))toast(t.fail,esc(m))}}
+function clean(o){if(!o||o.app!="atlantes-workout"||!o.state||!o.state.plan)return null;const st=o.state,plan={};for(let d=0;d<7;d++){const a=st.plan[d];if(!Array.isArray(a))return null;plan[d]=a.slice(0,40).filter(e=>e&&TP[e.tpl]).map(e=>({tpl:e.tpl,n:typeof e.n=="string"&&e.n.trim()?e.n.trim().slice(0,60):null,sets:Math.min(20,Math.max(1,parseInt(e.sets)||3)),reps:/^[0-9a-z\-–\s]{1,12}$/i.test(String(e.reps))?String(e.reps):TP[e.tpl][9]}))}
+const t={};for(const k of["6","1","4","c"])t[k]=/^\d{2}:\d{2}$/.test(st.t&&st.t[k])?st.t[k]:S.t[k];return{lang:st.lang=="en"?"en":"ar",on:!!st.on,lead:[0,10,30].includes(+st.lead)?+st.lead:10,t,plan}}
+function apply(o){S.lang=o.lang;S.on=o.on;S.lead=o.lead;S.t=o.t;S.plan=o.plan;S.f={};dirty=false;cur=0;persist();render();toast(tr().ok,"");if(NATIVE&&S.on&&NP!="granted")nAsk().then(()=>sched(true));else sched(true)}
+document.addEventListener("change",e=>{if(e.target.id!="fi")return;const f=e.target.files[0];e.target.value="";if(!f||f.size>1e6){toast(tr().bad,"");return}const r=new FileReader();r.onload=()=>{let o=null;try{o=clean(JSON.parse(r.result))}catch(x){}if(!o){toast(tr().bad,"");return}if(dirty){pend=o;fileUI()}else apply(o)};r.readAsText(f)});
+addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+const CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform()),PL=NATIVE&&CAP.Plugins?CAP.Plugins:{},LN=PL.LocalNotifications,FS=PL.Filesystem,SH=PL.Share,KEY="atlantes-v1";
+let NP="prompt",lastSig="",schT=null;
+function persist(){try{localStorage.setItem(KEY,snap());localStorage.setItem(KEY+"-dirty",dirty?"1":"0")}catch(e){}}
+try{const o=clean(JSON.parse(localStorage.getItem(KEY)));if(o){S.lang=o.lang;S.on=o.on;S.lead=o.lead;S.t=o.t;S.plan=o.plan;dirty=localStorage.getItem(KEY+"-dirty")=="1"}}catch(e){}
+async function nAsk(){if(!LN)return"denied";try{const r=await LN.requestPermissions();NP=r.display}catch(e){}return NP}
+async function nChk(){if(!LN)return;try{const r=await LN.checkPermissions();NP=r.display}catch(e){}sched(true)}
+function sched(force){if(!LN)return;clearTimeout(schT);schT=setTimeout(()=>doSched(force),500)}
+function doSched(force){
+ const t=tr(),now=new Date(),plan=[];
+ if(S.on&&NP=="granted"){
+  for(let off=0;off<14;off++){
+   const wd=(now.getDay()+off)%7,items=[];
+   if(S.t[wd]&&S.plan[wd]&&S.plan[wd].length)items.push([S.t[wd],S.plan[wd].map(e=>nm(e)).join("، ")]);
+   if(S.t.c)items.push([S.t.c,t.chin]);
+   items.forEach(([tm,body],j)=>{const[hh,mm]=tm.split(":"),mins=+hh*60+ +mm-S.lead,at=new Date(now.getFullYear(),now.getMonth(),now.getDate()+off,0,mins,0,0);
+    if(at.getTime()<=now.getTime()+5000)return;
+    plan.push({id:off*2+j+1,title:t.time,body,schedule:{at,allowWhileIdle:true},channelId:"workout",smallIcon:"ic_stat_dumb",iconColor:"#ff3b2a"})})
+  }
+ }
+ const sig=JSON.stringify(plan.map(p=>[p.id,+p.schedule.at,p.body]));
+ if(!force&&sig==lastSig)return;lastSig=sig;
+ LN.getPending().then(r=>{const ids=(r.notifications||[]).map(n=>({id:n.id}));return ids.length?LN.cancel({notifications:ids}):0}).then(()=>plan.length?LN.schedule({notifications:plan}):0).catch(()=>{})
+}
+function nTest(title,body){if(!LN||NP!="granted")return;LN.schedule({notifications:[{id:999,title,body,schedule:{at:new Date(Date.now()+1500)},channelId:"workout",smallIcon:"ic_stat_dumb",iconColor:"#ff3b2a"}]}).catch(()=>{})}
+if(NATIVE&&LN){LN.createChannel({id:"workout",name:"تذكير التمرين",description:"Workout reminders",importance:4,visibility:1,vibration:true}).catch(()=>{});nChk();document.addEventListener("visibilitychange",()=>{if(!document.hidden)nChk()})}
+render();setInterval(check,20000);check();
+</script>
+</body>
+</html>
