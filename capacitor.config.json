@@ -1,0 +1,8 @@
+{
+  "appId": "com.example.atlantes",
+  "appName": "أطلنطس",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#fff6f4"
+  }
+}
